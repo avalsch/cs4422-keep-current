@@ -1,0 +1,144 @@
+patil2024-gorilla:
+  type: article
+  title: "Gorilla: Large Language Model Connected with Massive APIs"
+  author:
+    - Patil, Shishir G.
+    - Zhang, Tianjun
+    - Wang, Xin
+    - Gonzalez, Joseph E.
+  date: 2024
+  editor:
+    - Globerson, A.
+    - Mackey, L.
+    - Belgrave, D.
+    - Fan, A.
+    - Paquet, U.
+    - Tomczak, J.
+    - Zhang, C.
+  page-range: 126544-126565
+  url: https://proceedings.neurips.cc/paper_files/paper/2024/file/e4c61f578ff07830f5c37378dd3ecb0d-Paper-Conference.pdf
+  serial-number:
+    doi: 10.52202/079017-4020
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    publisher: Curran Associates, Inc.
+    volume: 37
+
+qin2024-toolllm:
+  type: article
+  title: "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs"
+  author:
+    - Qin, Yujia
+    - Liang, Shihao
+    - Ye, Yining
+    - Zhu, Kunlun
+    - Yan, Lan
+    - Lu, Yaxi
+    - Lin, Yankai
+    - Cong, Xin
+    - Tang, Xiangru
+    - Qian, Bill
+    - Zhao, Sihan
+    - Hong, Lauren
+    - Tian, Runchu
+    - Xie, Ruobing
+    - Zhou, Jie
+    - Gerstein, Mark
+    - name: li
+      prefix: dahai
+    - Liu, Zhiyuan
+    - Sun, Maosong
+  date: 2024
+  url: https://openreview.net/forum?id=dHng2O0Jjr
+  serial-number:
+    arxiv: "2307.16789"
+  parent:
+    type: proceedings
+    title: The Twelfth International Conference on Learning Representations
+
+du2024-anytool:
+  type: article
+  title: "AnyTool: Self-Reflective, Hierarchical Agents for Large-Scale API Calls"
+  author:
+    - Du, Yu
+    - Wei, Fangyun
+    - Zhang, Hongyang
+  date: 2024-07
+  editor:
+    - Salakhutdinov, Ruslan
+    - Kolter, Zico
+    - Heller, Katherine
+    - Weller, Adrian
+    - Oliver, Nuria
+    - Scarlett, Jonathan
+    - Berkenkamp, Felix
+  page-range: 11812-11829
+  url: https://proceedings.mlr.press/v235/du24h.html
+  serial-number:
+    arxiv: "2402.04253"
+  parent:
+    type: proceedings
+    title: Proceedings of the 41st International Conference on Machine Learning
+    publisher: PMLR
+    volume: 235
+    parent:
+      type: proceedings
+      title: Proceedings of Machine Learning Research
+
+shen2023-hugginggpt:
+  type: article
+  title: "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face"
+  author:
+    - Shen, Yongliang
+    - Song, Kaitao
+    - Tan, Xu
+    - Li, Dongsheng
+    - Lu, Weiming
+    - Zhuang, Yueting
+  date: 2023
+  editor:
+    - Oh, A.
+    - Naumann, T.
+    - Globerson, A.
+    - Saenko, K.
+    - Hardt, M.
+    - Levine, S.
+  page-range: 38154-38180
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/77c33e6a367922d003ff102ffb92b658-Paper-Conference.pdf
+  serial-number:
+    doi: 10.52202/075280-1657
+    arxiv: "2303.17580"
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    publisher: Curran Associates, Inc.
+    volume: 36
+
+chen-2024-reinvoke:
+  type: article
+  title: "Re-Invoke: Tool Invocation Rewriting for Zero-Shot Tool Retrieval"
+  author:
+    - Chen, Yanfei
+    - Yoon, Jinsung
+    - Sachan, Devendra Singh
+    - Wang, Qingze
+    - Cohen-Addad, Vincent
+    - Bateni, Mohammadhossein
+    - Lee, Chen-Yu
+    - Pfister, Tomas
+  date: 2024-11
+  editor:
+    - Al-Onaizan, Yaser
+    - Bansal, Mohit
+    - Chen, Yun-Nung
+  page-range: 4705-4726
+  url: https://aclanthology.org/2024.findings-emnlp.270/
+  serial-number:
+    doi: 10.18653/v1/2024.findings-emnlp.270
+  parent:
+    type: proceedings
+    title: "Findings of the Association for Computational Linguistics: EMNLP 2024"
+    publisher:
+      name: Association for Computational Linguistics
+      location: Miami, Florida, USA
