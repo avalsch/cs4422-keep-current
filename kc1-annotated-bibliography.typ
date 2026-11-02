@@ -77,3 +77,9 @@ These five papers examine how an LLM can select and use tools as the available t
 / Method: Offline, an LLM generates ten synthetic user queries for each tool document and appends before indexing. At query time, another LLM extracts the distinct tool-related intents from a user request. The system embeds the intents and expanded documents, scores tools for each intent, and combines the rankings to select candidates. Unlike AnyTool's agent-based exploration, Re-Invoke improves document and query representations to make similarity ranking more effective.
 
 / Limitation: Intent extraction adds an LLM call at inference time, and the quality of the synthetic queries affects retrieval. The authors report that the system still struggles to distinguish similar tools and to retrieve effectively when documentation lacks API or parameter details.
+
+== AI Usage
+
+LLMs were used to help with finding and evaluating paper relevance, and to evaluate my own understanding of the paper. LLMs were also used to check for grammar and spelling mistakes.
+
+/ Tool: OpenCode + GPT-6 Luna
