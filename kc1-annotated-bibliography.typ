@@ -1,7 +1,7 @@
 #import "@preview/charged-ieee:0.1.4": *
 
 #show: ieee.with(
-  title: [KC1 --- Annotated Bibiliograpy \ Large-Scale Tool Retrieval for LLM Agents],
+  title: [KC1 --- Annotated Bibliography \ Large-Scale Tool Retrieval for LLM Agents],
   authors: (
     (
       name: "Adrian Valcarcel-Schott",
@@ -14,7 +14,7 @@
   bibliography: bibliography("refs.yml", full: true),
 )
 
-These five papers examine how an LLM can select and use tools as the available toolset grows and tasks become more complex. HuggingGPT uses an LLM to coordinate specialist models. Gorilla improves the accuracy of individual API calls by grounding them in documentation, while ToolLLM trains and evaluates a model on multi-step tool use. AnyTool tackles search across a large API catalog and retries after failures. Re-Invoke focuses more narrowly on retrieval, improving tool matching without labelled query-tool pairs. Together, the papers move from planning and calling tools towards finding the right tools at scale. They also expose recurring challenges: inference cost, evaluation quality, and reliable execution.
+These five papers examine how an LLM can select and use tools as the available toolset grows and tasks become more complex. HuggingGPT uses an LLM to coordinate specialist models. Gorilla improves the accuracy of individual API calls by grounding them in documentation, while ToolLLM trains and evaluates a model on multi-step tool use. AnyTool tackles search across a large API catalog and retries after failures. Re-Invoke focuses more narrowly on retrieval, improving tool matching without labeled query-tool pairs. Together, the papers move from planning and calling tools towards finding the right tools at scale. They also expose recurring challenges: inference cost, evaluation quality, and reliable execution.
 
 = Paper Notes
 
@@ -31,7 +31,7 @@ These five papers examine how an LLM can select and use tools as the available t
 
 / Contribution: Proposes using an LLM as a controller that delegates tasks to specialist models, enabling complex, multimodal requests to be handled through model cooperation.
 
-/ Method: ChatGPT turns a user request into structured tasks with IDs, dependencies, and arguments. It selects candidate models from Hugging Face that match each task, ranking them by downloadd; Tasks with no dependencies can run in parallel. Results are passed back to the controller, which summarizes them for the user.
+/ Method: ChatGPT turns a user request into structured tasks with IDs, dependencies, and arguments. It selects candidate models from Hugging Face that match each task, ranking them by downloads; Tasks with no dependencies can run in parallel. Results are passed back to the controller, which summarizes them for the user.
 
 / Limitation: The authors note several limitations: reliance on the controller's planning, repeated LLM calls and resulting latency, context-length limits, and difficulty following the required output format.
 
@@ -63,7 +63,7 @@ These five papers examine how an LLM can select and use tools as the available t
 
 / Contribution: Presents a training-free GPT-4 agent for retrieving and using APIs from a pool of more than 16,000, while also proposing a revised evaluation protocol for tool-use success.
 
-/ Method: Its retriever divides the API registry into meta-agent, category-agent, and tool-agent levels. The selected APIs are passed to a solver, which uses function calling and DFSDT to attempt the task. If the attempt fails, the system uses the failure reason and attempt history to search for a revised set of APIs, then retries. Unline ToolLLM's evaluation, AnyTool manually filters out queries that cannot be solved with the available APIs.
+/ Method: Its retriever divides the API registry into meta-agent, category-agent, and tool-agent levels. The selected APIs are passed to a solver, which uses function calling and DFSDT to attempt the task. If the attempt fails, the system uses the failure reason and attempt history to search for a revised set of APIs, then retries. Unlike ToolLLM's evaluation, AnyTool manually filters out queries that cannot be solved with the available APIs.
 
 / Limitation: The system depends on GPT-4 and has substantial reported token and call usage. The authors say extremely complex cases are not verified; they also note unstable server response times.
 
@@ -74,6 +74,6 @@ These five papers examine how an LLM can select and use tools as the available t
 
 / Contribution: Improves tool retrieval without labeled query–tool pairs, especially when a user query contains several intents or distracting context.
 
-/ Method: Offline, an LLM generates ten synthetic user queries for each tool document and appends before indexing. At query  time, another LLM extracts the distinct tool-related intents from a user request. The system embeds the intents and expanded documents, scores tools for each intent, and combines the rankings to select candidates. Unlike AnyTool's agent-based exploration, Re-Invoke improves document and query representations to make similarity ranking more effective.
+/ Method: Offline, an LLM generates ten synthetic user queries for each tool document and appends before indexing. At query time, another LLM extracts the distinct tool-related intents from a user request. The system embeds the intents and expanded documents, scores tools for each intent, and combines the rankings to select candidates. Unlike AnyTool's agent-based exploration, Re-Invoke improves document and query representations to make similarity ranking more effective.
 
-/ Limitation: Intent extraction adds an LLM call at inference time, and the quality of the synthetic queries effects retrieval. The authors report that the system still struggles to distinguish similar tools and to retrieve effectively when documentation lacks API or parameter details.
+/ Limitation: Intent extraction adds an LLM call at inference time, and the quality of the synthetic queries affects retrieval. The authors report that the system still struggles to distinguish similar tools and to retrieve effectively when documentation lacks API or parameter details.
