@@ -17,11 +17,11 @@
 
 An LLM agent can only use an API if it first identifies a tool that can help with the user's request.
 
-As the tool catalog grows, selecting relevant tools becomes difficult. Providing a comprehensive list of tool descriptions in the prompt may exceed an LLM's context limit. Even when the descriptions fit, models may struggle to use relevant information in long contexts. Requests can also contain background details that obscure one or more underlying tool-use intents. Re-Invoke identifies these as challenges to retrieving tools large toolsets @chen-2024-reinvoke. AnyTool and ToolLLM demonstrate the scale of the setting, working with catalogs containing more than 16,000 APIs @qin2024-toolllm @du2024-anytool.
+As the tool catalog grows, selecting relevant tools becomes difficult. Providing a comprehensive list of tool descriptions in the prompt may exceed an LLM's context limit. Even when the descriptions fit, models may struggle to use relevant information in long contexts. Requests can also contain background details that obscure one or more underlying tool-use intents. Re-Invoke identifies these as challenges to retrieving tools from large toolsets @chen-2024-reinvoke. AnyTool and ToolLLM demonstrate the scale of the setting, working with catalogs containing more than 16,000 APIs @qin2024-toolllm @du2024-anytool.
 
 Tool retrieval is distinct from generating a valid API call or completing a multi-step task. A system may retrieve a relevant tool call but still use the wrong parameters, or fail when a sequence of calls is required. The papers reviewed here address different parts of this broader problem. Gorilla @patil2024-gorilla grounds API-call generation in documentation, while AnyTool @du2024-anytool and ToolLLM @qin2024-toolllm consider tool use across large catalogs and complex tasks. Re-Invoke @chen-2024-reinvoke focuses on retrieving candidate tools, including for requests with multiple intents, without labeled query-tool training pairs.
 
-This paper examines how Re-Invoke changes tool and query representations to improve retreival, what evidence supports the approach, and when its additional processing is worth the cost.
+This paper examines how Re-Invoke changes tool and query representations to improve retrieval, what evidence supports the approach, and when its additional processing is worth the cost.
 
 = How it Works
 
