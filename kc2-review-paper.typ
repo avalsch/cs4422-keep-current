@@ -51,3 +51,13 @@ For each intent, Re-Invoke computes a similarity score between the intent embedd
  The downstream agent can then use the retrieved candidates in its tool-calling process.
 
 Together, document expansion and intent extraction address two different mismatches: tool documentation may not resemble user language, and a complex request may combine distinct tool needs or bury them in context. The method depends on the generated queries and extracted intents producing useful representation. The authors report that similar tools can still be confused, and that missing API or parameter details can make intended tool usage difficult to infer @chen-2024-reinvoke.
+
+= Evidence
+
+Re-Invoke evaluates retrieval on ToolBench and ToolE, using nDCG\@5, which measures how highly relevant tools appear in the ranked results. The authors compare it with sparse BM25 retrieval and dense retrieval using Vertex AI text embeddings, with and without Re-Invoke's query-generation and intent-extraction components. They also tested different language models for generating synthetic queries and extracting intents. This lets them ask both whether Re-Invoke improves retrieval over ordinary ranking and whether its method depends on a particular language model @chen-2024-reinvoke.
+
+Against the dense Vertex AI baseline, Re-Invoke improves nDCG\@5 on all five datasets, though the size of the gain varies. On ToolBench I1, nDCG\@5 rises from 0.5962 to 0.611; on I2, from 0.3880 to 0.5379; and on I3, from 0.4633 to 0.5955. On ToolE, the score increases from 0.6522 to 0.7821 for single-tool retrieval, and from 0.5296 to 0.7231 for multi-tool retrieval.
+
+The ablation suggests that the two components help in different situations. On ToolE, synthetic-query expansion accounts for most of the improvement, while on ToolBench I2 and I3, intent extraction contributes more. Combining both generally improves results, though not on every dataset. This fits the authors' explanation that adding user-like language helps match sparse tool descriptions, while splitting a complex request helps retrieve tools for separate intents @chen-2024-reinvoke.
+
+The paper also tests whether improved retrieval helps complete tasks. When paired with ToolLLaMA, Re-Invoke achieves an average pass rate of 56.07% across six ToolBench subsets, compared with 52.13% without a retriever and 52.63% using ToolLLM's retriever. The increase is smaller than the retrieval-metric gains; pass rate measures whether the full agent-and-tool pipeline completes an instruction, not retrieval quality alone @chen-2024-reinvoke @qin2024-toolllm.
