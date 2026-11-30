@@ -54,17 +54,25 @@ For example, suppose a request produces two intents: "book a flight" and "find a
 
 #figure(
   table(
-    columns: 3,
+    columns: (3fr, 3fr, 3fr, 2fr, 2fr),
     stroke: none,
     align: center,
     table.hline(),
-    table.header([*Candidate Tool*], [*"Book a flight"*], [*"Find a restaurant"*]),
+    table.header(
+      [*Candidate Tool*],
+      [*Flight score (rank)*],
+      [*Restaurant score (rank)*],
+      [*Best tuple*],
+      [*In top two?*],
+    ),
     table.hline(),
-    [Flight], [0.90], [0.30],
-    [Rental Car], [0.55], [0.40],
-    [Restaurant], [0.20], [0.85],
+    [Flight], [0.90 (3)], [0.30 (1)], [(3, 0.90)], [Yes],
+    [Rental Car], [0.55 (2)], [0.40 (2)], [(2, 0.55)], [No],
+    [Restaurant], [0.20 (1)], [0.85 (3)], [(3, 0.85)], [Yes],
   ),
-  caption: [Illustrative similarity scores for three candidate tools],
+  caption: [Illustrative similarity scores for three candidate tools.],
+  scope: "parent",
+  placement: auto,
 )<example-table>
 
 With these three candidates, the strongest match for an intent receives reversed rank 3, the next receives 2, and the weakest receives 1. Flight's best tuple is $(3, 0.90)$, Restaurant's is $(3, 0.85)$, and Rental Car's is $(2, 0.55)$. With $k = 2$, Re-Invoke returns Flight and Restaurant. The two tools tie on reversed rank, so their similarity scores determine their order.
