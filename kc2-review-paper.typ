@@ -79,7 +79,7 @@ With these three candidates, the strongest match for an intent receives reversed
 
 The downstream agent can then use the retrieved candidates in its tool-calling process.
 
-Together, document expansion and intent extraction address two different mismatches: tool documentation may not resemble user language, and a complex request may combine distinct tool needs or bury them in context. The method depends on the generated queries and extracted intents producing useful representation. The authors report that similar tools can still be confused, and that missing API or parameter details can make intended tool usage difficult to infer @chen-2024-reinvoke.
+Together, document expansion and intent extraction address two different mismatches: tool documentation may not resemble user language, and a complex request may combine distinct tool needs or bury them in context. The method depends on the generated queries and extracted intents producing useful representations. The authors report that similar tools can still be confused, and that missing API or parameter details can make intended tool usage difficult to infer @chen-2024-reinvoke.
 
 = Evidence
 
