@@ -48,7 +48,7 @@ At query time, Re-Invoke prompts a language model to extract the underlying tool
 
 == Ranking and selection
 
-For each extracted intent, Re-Invoke computes a similarity score between its embedding and every tool representation, then ranks the tools by similarity. It represents each tool's result as a tuple: first the tool's reversed rank for that intent, then its similarity score. The reversed rank gives stronger matches larger values, and the similaritly score breaks ties. Re-Invoke assigns each tool its best tuple across all extracted intents, then returns the top $k$ tools by that ordering. This lets a tool rank highly if it is strongly relevant to any one intent, rather than requiring it to match the whole request @chen-2024-reinvoke.
+For each extracted intent, Re-Invoke computes a similarity score between its embedding and every tool representation, then ranks the tools by similarity. It represents each tool's result as a tuple: first the tool's reversed rank for that intent, then its similarity score. The reversed rank gives stronger matches larger values, and the similarity score breaks ties. Re-Invoke assigns each tool its best tuple across all extracted intents, then returns the top $k$ tools by that ordering. This lets a tool rank highly if it is strongly relevant to any one intent, rather than requiring it to match the whole request @chen-2024-reinvoke.
 
 For example, suppose a request produces two intents: "book a flight" and "find a restaurant." Consider three candidate tools: Flight, Rental Car, and Restaurant. @example-table shows hypothetical similarity scores for each intent.
 
