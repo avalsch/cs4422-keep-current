@@ -25,7 +25,7 @@ This paper examines how Re-Invoke changes tool and query representations to impr
 
 = How it Works
 
-Given a user request $Q$ and a collection of tool documents $D = { d_1, ..., d_N }$, Re-Invoke returns the top $k$ documents that are most relevant to the request. Each document describes a tool's intended use. The retrieved tools are candidates for a downstream agent; Re-Invoke ranks them, but does not call them or ensure that they can complete the request @chen-2024-reinvoke. It improves the match between requests and tools in two ways: it augments tool documents with synthetic user queries and it extracts tool-related intents from the user's request. Retrieval can use either sparse BM25 retrieval or dense embedding similarity; the authors evaluate both.
+Given a user request $Q$ and a collection of tool documents $D = { d_1, ..., d_N }$, Re-Invoke returns the top $k$ documents that are most relevant to the request. Each document describes a tool's intended use. The retrieved documents identify candidate tools for a downstream agent; Re-Invoke ranks them, but does not call them or ensure that they can complete the request @chen-2024-reinvoke. It improves the match between requests and tools in two ways: it augments tool documents with synthetic user queries and it extracts tool-related intents from the user's request. The authors evaluate Re-Invoke with both sparse BM25 and dense-embedding retrieval.
 
 == Offline document expansion
 
