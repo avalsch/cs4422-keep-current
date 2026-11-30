@@ -29,7 +29,7 @@ Given a user request $Q$ and a collection of tool documents $D = { d_1, ..., d_N
 
 == Offline document expansion
 
-During indexing, an LLM generates ten synthetic queries for each tool document. Each query is appended to the original document to create a separate augmented copy, producing an expanded representation that is embedded and indexed. The copies provide examples of how a user might describe the tool's function, rather than relying only on the wording of its documentation. At retrieval time, Re-Invoke averages the embeddings of a tool's augmented copies to represent that tool.
+For each tool document, Re-Invoke prompts a language model to generate ten diverse synthetic user queries that the tool could handle. The authors' prompt asks for realistic, sufficiently complex queries that include the API's required parameters. Each generated query is appended to the original document to create a separate augmented copy. The copies provide examples of how a user might describe the tool's function, rather than relying only on the wording of its documentation. For dense retrieval, Re-Invoke embeds these copies and averages the resulting vectors to represent the tool. This expansion gives the retriever several examples of ways a user might describe the tool's capability, even when the documentation itself uses different wording @chen-2024-reinvoke.
 
 == Query-time intent extraction
 
