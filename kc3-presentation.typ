@@ -5,6 +5,8 @@
 #import "@preview/octique:0.1.1": octique-inline
 #import "@preview/presio:0.3.0": media, speaker-notes
 
+#import "@preview/cetz:0.5.3"
+
 #let title = [Finding the Right Tool]
 #let subtitle = [Re-Invoke and Zero-Shot Retrieval for Large LLM Tool Catalogs]
 
@@ -61,3 +63,97 @@
     link("https://github.com/avalsch")[avalsch]
   }
 ])
+
+== When Context Wins
+
+#let frame(subslide) = [
+  The retriever follows the content, not the intent
+
+  #align(
+    center,
+    block(
+      width: 80%,
+      height: 60%,
+      cetz.canvas({
+        import cetz.draw: *
+
+        let highlight(fill: color, it) = if subslide > 2 {
+          std.highlight(fill: fill.saturate(50%).transparentize(67%), it)
+        } else {
+          it
+        }
+
+        content(
+          anchor: "north",
+          (0, 0),
+          box(
+            fill: colors.primary-light.transparentize(70%),
+            stroke: 1pt + colors.secondary,
+            inset: 1em,
+            radius: 1em,
+          )[
+            #align(center)[*USER REQUEST*]
+
+            #quote[
+              I'm planning a #highlight(fill: colors.tertiary)[trip to France]. \
+              I want to #highlight(fill: colors.primary)[improve my French].
+            ]
+          ],
+          name: "request",
+        )
+
+        let wait(it) = if subslide == 1 {
+          hide(bounds: true, it)
+        } else {
+          it
+        }
+
+        wait({
+          content(
+            (14, 0),
+            anchor: "north",
+            box(
+              fill: colors.primary-light.transparentize(70%),
+              stroke: 1pt + colors.secondary,
+              inset: 1em,
+              radius: 1em,
+            )[
+              #align(center)[*BASELINE RETRIEVER*]
+
+              Returns: \
+              #strong(text(fill: red, sym.crossmark)) `travel_assistent`
+
+              #v(0.8em)
+
+              Misses: \
+              #strong(text(fill: green, sym.checkmark)) `language-learning`
+            ],
+            name: "retrieved",
+          )
+
+          line(
+            (to: "request.east", rel: (0.2, 0)),
+            (to: "retrieved.92.825%", rel: (-0.2, 0)),
+            stroke: 8pt + colors.primary,
+            mark: (end: ">", fill: black),
+          )
+        })
+      }),
+    ),
+  )
+
+  #let hide(it) = if subslide < 3 {
+    std.hide(it)
+  } else {
+    it
+  }
+
+  #hide[
+    The retriever incorrectly matches the travel context, not the request to learn.
+  ]
+]
+
+// stupid touying bug breaks alternatives-fn :(
+#alternatives-match(
+  range(3).map(i => i + 1).map(i => (str(i), frame(i))).to-dict(),
+)
