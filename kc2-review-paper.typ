@@ -33,7 +33,7 @@ For each tool document, Re-Invoke prompts a language model to generate ten diver
 
 == Query-time intent extraction
 
-At query time, a language model extracts the underlying tool-related intent or intents from the user's request, filtering out irrelevant background context. Each extracted intent is embedded in the same space as the tool representation. For example, @reinvoke-fig-2 illustrates separating "book a flight to New York City" from "rent a sedan in New York City" in a request that also mentions travel context.
+At query time, Re-Invoke prompts a language model to extract the underlying tool-related intent or intents from the user's request. The prompt asks the model to preserve the user's request while separating distinct intents and removing background context that is not relevant to tool use. For example, the request shown in @reinvoke-fig-2 is separated into two tool needs: booking a flight to New York City and renting a sedan there. Re-Invoke represents these as separate requests, embeds each one, and compares them with the tool representations prepared during indexing @chen-2024-reinvoke.
 
 #figure(
   image("assets/reinvoke-fig-2.png"),
