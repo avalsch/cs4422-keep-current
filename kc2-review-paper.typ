@@ -13,7 +13,7 @@
   bibliography: bibliography("refs.yml", full: true),
 )
 
-= The Problem
+= The problem
 
 An LLM agent can only use an API if it first identifies a tool that can help with the user's request.
 
@@ -23,7 +23,7 @@ Tool retrieval is distinct from generating a valid API call or completing a mult
 
 This paper examines how Re-Invoke changes tool and query representations to improve retrieval, what evidence supports the approach, and when its additional processing is worth the cost.
 
-= How it Works
+= How it works
 
 #figure(
   image("assets/reinvoke-fig-2.png"),
@@ -91,7 +91,7 @@ The ablation suggests that the two components help in different situations. On T
 
 The paper also tests whether improved retrieval helps complete tasks. When paired with ToolLLaMA, Re-Invoke achieves an average pass rate of 56.07% across six ToolBench subsets, compared with 52.13% without a retriever and 52.63% using ToolLLM's retriever. The average pass rate is 3.44 percentage points higher than with ToolLLM's retriever and 3.94 points higher than without a retriever. Pass rate measures whether the full agent-and-tool pipeline completes an instruction, not retrieval quality alone @chen-2024-reinvoke @qin2024-toolllm.
 
-= Costs and Limits
+= Costs and limits
 
 Re-Invoke avoids training a retriever on labeled query-tool pairs, but it is not computation-free. During indexing, an LLM generates ten synthetic queries for every tool document, and the system creates and embeds an augmented copy for each query. This work happens offline, but it grows with the catalog and a deployment would need to regenerate and re-embed affected documents when they change. At query time, another LLM call extracts the request's tool-related intents before retrieval. The authors test different LLMs for these steps, but do not report a complete per-query latency or serving-cost comparison. Therefore, the retrieval gains alone do not show whether Re-Invoke is worthwhile for a system with strict response-time or API-cost limits @chen-2024-reinvoke.
 
@@ -99,7 +99,7 @@ The method also depends on the quality of its generated representations. Synthet
 
 Finally, retrieval scores do not guarantee successful tool use. Re-Invoke's end-to-end evaluation pairs its retriever with ToolLLaMA and an agent that can try alternative paths; the resulting pass rate reflects that combined system, not the retriever alone. The retrieval experiments use ToolBench and ToolE, so their results establish performance on those benchmarks rather than latency, reliability, or accuracy in every deployed tool catalog. AnyTool illustrates a more involved alternative: its hierarchical search and self-reflection can recover from failed choices, but the authors report substantial resource use, with an average of 43.3 OpenAI API calls and 136,000 tokens per query in their evaluation. Since AnyTool and Re-Invoke use different systems and evaluations, these figures are a warning about the potential cost of agent-driven search, not a direct cost comparison @chen-2024-reinvoke @du2024-anytool @qin2024-toolllm.
 
-= When to Reach For It
+= When to reach for it
 
 Re-Invoke is a good fit when an agent must search a large or changing tool catalog, labeled query-tool training pairs are unavailable, and requests often combine multiple tool-related intents. It is most attractive when the catalog can be processed offline and the added LLM call for extraction is acceptable. Its benchmark results suggest that document expansion and intent-aware ranking can improve retrieval, particularly on ToolE's multi-tool queries @chen-2024-reinvoke.
 
