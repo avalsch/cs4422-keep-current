@@ -25,6 +25,15 @@ This paper examines how Re-Invoke changes tool and query representations to impr
 
 = How it Works
 
+#figure(
+  image("assets/reinvoke-fig-2.png"),
+  caption: [
+    An overview of Re-Invoke for tool retrieval tasks. (*Top*) A query generator generates diverse synthetic queries from the tool documents and each synthetic query is concatenated with the tool document to create multiple copies of the expanded tool document. (*Bottom*) An intent extractor synthesizes multiple underlying intents from the user queries in order to retrieve the relevant tools. From @chen-2024-reinvoke[p. 4707]
+  ],
+  scope: "parent",
+  placement: auto,
+)<reinvoke-fig-2>
+
 Given a user request $Q$ and a collection of tool documents $D = { d_1, ..., d_N }$, Re-Invoke returns the top $k$ documents that are most relevant to the request. Each document describes a tool's intended use. The retrieved documents identify candidate tools for a downstream agent; Re-Invoke ranks them, but does not call them or ensure that they can complete the request @chen-2024-reinvoke. It improves the match between requests and tools in two ways: it augments tool documents with synthetic user queries and it extracts tool-related intents from the user's request. The authors evaluate Re-Invoke with both sparse BM25 and dense-embedding retrieval.
 
 The retrieval backend determines how a request is matched to a tool With sparse BM25 retrieval, matching depends on shared terms between the intent and tool document. With dense retrieval, an embedding model represents both as vectors, and their similarity reflects semantic as well as lexical relationships. Re-Invoke evaluates its document expansion and intent-based ranking with both retrieval approaches; the ranking procedure uses the resulting relevance scores @chen-2024-reinvoke.
@@ -36,15 +45,6 @@ For each tool document, Re-Invoke prompts a language model to generate ten diver
 == Query-time intent extraction
 
 At query time, Re-Invoke prompts a language model to extract the underlying tool-related intent or intents from the user's request. The prompt asks the model to preserve the user's request while separating distinct intents and removing background context that is not relevant to tool use. For example, the request shown in @reinvoke-fig-2 is separated into two tool needs: booking a flight to New York City and renting a sedan there. Re-Invoke represents these as separate requests, embeds each one, and compares them with the tool representations prepared during indexing @chen-2024-reinvoke.
-
-#figure(
-  image("assets/reinvoke-fig-2.png"),
-  caption: [
-    An overview of Re-Invoke for tool retrieval tasks. (*Top*) A query generator generates diverse synthetic queries from the tool documents and each synthetic query is concatenated with the tool document to create multiple copies of the expanded tool document. (*Bottom*) An intent extractor synthesizes multiple underlying intents from the user queries in order to retrieve the relevant tools. From @chen-2024-reinvoke[p. 4707]
-  ],
-  scope: "parent",
-  placement: auto,
-)<reinvoke-fig-2>
 
 == Ranking and selection
 
