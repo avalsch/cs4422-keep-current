@@ -59,11 +59,7 @@ For example, suppose a request produces two intents: "book a flight" and "find a
     align: center,
     table.hline(),
     table.header(
-      [*Candidate Tool*],
-      [*Flight score (rank)*],
-      [*Restaurant score (rank)*],
-      [*Best tuple*],
-      [*In top two?*],
+      [*Candidate Tool*], [*Flight score (rank)*], [*Restaurant score (rank)*], [*Best tuple*], [*In top two?*]
     ),
     table.hline(),
     [Flight], [0.90 (3)], [0.30 (1)], [(3, 0.90)], [Yes],
@@ -84,6 +80,18 @@ Together, document expansion and intent extraction address two different mismatc
 = Evidence
 
 Re-Invoke evaluates retrieval on ToolBench and ToolE, using nDCG\@5, which measures how highly relevant tools appear in the ranked results. The authors compare it with sparse BM25 retrieval and dense retrieval using Vertex AI text embeddings, with and without Re-Invoke's query-generation and intent-extraction components. They also tested different language models for generating synthetic queries and extracting intents. This lets them ask both whether Re-Invoke improves retrieval over ordinary ranking and whether its method depends on a particular language model @chen-2024-reinvoke.
+
+#figure(
+  {
+    import "assets/reinvoke-plot.typ": diagram
+    diagram(width: 90%, height: 3.5cm)
+  },
+  caption: [
+    nDCG\@5 on ToolBench I1–I3 and ToolE single- and multi-tool retrieval. The dense baseline uses Vertex AI text embeddings; Re-Invoke uses the same embedding retriever with text-bison for query generation and intent extraction. E-S and E-M denote ToolE single-tool and multi-tool. Values are from Table 1 of @chen-2024-reinvoke.
+  ],
+  placement: auto,
+  scope: "parent",
+)<reinvoke-results>
 
 Against the dense Vertex AI baseline, the text-bison Re-Invoke variant improves nDCG\@5 on all five datasets, though the size of the gain varies. On ToolBench I1, nDCG\@5 rises from 0.5962 to 0.611; on I2, from 0.3880 to 0.5379; and on I3, from 0.4633 to 0.5955. On ToolE, the score increases from 0.6522 to 0.7821 for single-tool retrieval, and from 0.5296 to 0.7231 for multi-tool retrieval.
 
