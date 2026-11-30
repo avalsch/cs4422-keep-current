@@ -48,6 +48,25 @@ At query time, Re-Invoke prompts a language model to extract the underlying tool
 
 For each extracted intent, Re-Invoke computes a similarity score between its embedding and every tool representation, then ranks the tools by similarity. It represents each tool's result as a tuple: first the tool's reversed rank for that intent, then its similarity score. The reversed rank gives stronger matches larger values, and the similaritly score breaks ties. Re-Invoke assigns each tool its best tuple across all extracted intents, then returns the top $k$ tools by that ordering. This lets a tool rank highly if it is strongly relevant to any one intent, rather than requiring it to match the whole request @chen-2024-reinvoke.
 
+For example, suppose a request produces two intents: "book a flight" and "find a restaurant." Consider three candidate tools: Flight, Rental Car, and Restaurant. @example-table shows hypothetical similarity scores for each intent.
+
+#figure(
+  table(
+    columns: 3,
+    stroke: none,
+    align: center,
+    table.hline(),
+    table.header([*Candidate Tool*], [*"Book a flight"*], [*"Find a restaurant"*]),
+    table.hline(),
+    [Flight], [0.90], [0.30],
+    [Rental Car], [0.55], [0.40],
+    [Restaurant], [0.20], [0.85],
+  ),
+  caption: [Illustrative similarity scores for three candidate tools],
+)<example-table>
+
+With these three candidates, the strongest match for an intent receives reversed rank 3, the next receives 2, and the weakest receives 1. Flight's best tuple is $(3, 0.90)$, Restaurant's is $(3, 0.85)$, and Rental Car's is $(2, 0.55)$. With $k = 2$, Re-Invoke returns Flight and Restaurant. The two tools tie on reversed rank, so their similarity scores determine their order.
+
 The downstream agent can then use the retrieved candidates in its tool-calling process.
 
 Together, document expansion and intent extraction address two different mismatches: tool documentation may not resemble user language, and a complex request may combine distinct tool needs or bury them in context. The method depends on the generated queries and extracted intents producing useful representation. The authors report that similar tools can still be confused, and that missing API or parameter details can make intended tool usage difficult to infer @chen-2024-reinvoke.
