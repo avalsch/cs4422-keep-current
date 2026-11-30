@@ -89,7 +89,7 @@ Against the dense Vertex AI baseline, the text-bison Re-Invoke variant improves 
 
 The ablation suggests that the two components help in different situations. On ToolE, synthetic-query expansion accounts for most of the improvement, while on ToolBench I2 and I3, intent extraction contributes more. Combining both generally improves results, though not on every dataset. This fits the authors' explanation that adding user-like language helps match terse tool descriptions, while splitting a complex request helps retrieve tools for separate intents @chen-2024-reinvoke.
 
-The paper also tests whether improved retrieval helps complete tasks. When paired with ToolLLaMA, Re-Invoke achieves an average pass rate of 56.07% across six ToolBench subsets, compared with 52.13% without a retriever and 52.63% using ToolLLM's retriever. The increase is smaller than the retrieval-metric gains; pass rate measures whether the full agent-and-tool pipeline completes an instruction, not retrieval quality alone @chen-2024-reinvoke @qin2024-toolllm.
+The paper also tests whether improved retrieval helps complete tasks. When paired with ToolLLaMA, Re-Invoke achieves an average pass rate of 56.07% across six ToolBench subsets, compared with 52.13% without a retriever and 52.63% using ToolLLM's retriever. The average pass rate is 3.44 percentage points higher than with ToolLLM's retriever and 3.94 points higher than without a retriever. Pass rate measures whether the full agent-and-tool pipeline completes an instruction, not retrieval quality alone @chen-2024-reinvoke @qin2024-toolllm.
 
 = Costs and Limits
 
