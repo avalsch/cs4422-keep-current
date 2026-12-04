@@ -230,6 +230,7 @@
 
 #align(center)[Separate the needs before matching them to tools.]
 
+
 == Two Inputs, One Ranked Tool List
 
 #import "assets/reinvoke-flow.typ": reinvoke-flow
@@ -237,6 +238,7 @@
 #align(center + horizon, reinvoke-flow(palette))
 
 #v(0.4em)
+
 
 == Evidence
 
@@ -255,6 +257,7 @@
     nDCG\@5 on ToolBench I1–I3 and ToolE single- and multi-tool retrieval. The dense baseline uses Vertex AI text embeddings; Re-Invoke uses the same embedding retriever with text-bison for query generation and intent extraction. E-S and E-M denote ToolE single-tool and multi-tool. Values are from Table 1 of @chen-2024-reinvoke.
   ],
 )
+
 
 #slide(
   align: top + left,
