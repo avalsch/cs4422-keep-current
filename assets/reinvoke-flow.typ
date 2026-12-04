@@ -29,8 +29,9 @@
     group(
       title[Offline][document indexing],
       node("doc", (0, 0))[Tool Documents],
-      node("idx", (4, 0))[Tool Index],
-      edge("doc", "idx"),
+      node("qug", (1.5, 0))[Query Generator],
+      node("idx", (3, 0))[Tool Index],
+      edge("doc", "qug", "idx"),
       stroke: (paint: pallete.tertiary, dash: "dashed"),
     )
   }
@@ -40,15 +41,12 @@
 
     group(
       title[Online][query intent extraction],
-      node(
-        "req",
-        (0, 3),
-      )[User Request],
-      node(
-        "int",
-        (4, 3),
-      )[Tool Intents],
-      edge("req", "int"),
+      node("req", (0, 3))[User Request],
+      node("imq", (1.5, 3))[Intent Extractor],
+      node("int", (3, 3))[Tool Intents],
+      edge("req", "imq", "int"),
+      // edge("imq", "int", via: ((1.8, 2.85),)),
+      // edge("imq", "int", via: ((1.8, 3.15),)),
       stroke: (paint: pallete.secondary, dash: "dashed"),
     )
   }
@@ -63,7 +61,7 @@
 
       node(
         "ret",
-        (1.8, 1.5),
+        (1.5, 1.5),
         inset: 1.2em,
       )[
         #text(size: 1.2em)[Scoring] \ BM25 / Dense
@@ -81,7 +79,7 @@
       title[Output],
       node(
         "tools",
-        (3.8, 1.5),
+        (2.7, 1.5),
         inset: 1.4em,
         text(size: 1.2em)[Top-$k$ tools],
       ),
@@ -90,10 +88,10 @@
   }
 
   let arrows = (
-    edge("idx", "tid", via: ((4, 0.6), (-0.4, 0.6), (-0.4, 0))),
-    edge("int", "tiq", via: ((4, 2.4), (-0.4, 2.4), (-0.4, 0))),
+    edge("idx", "tid", via: ((4, 0.6), (-0.3, 0.6), (-0.3, 0))),
+    edge("int", "tiq", via: ((4, 2.4), (-0.3, 2.4), (-0.3, 0))),
     edge("ret", "tools"),
   )
 
-  flowchart(offline, online, retriever, output, arrows, gap: (4.5em, 4.4em))
+  flowchart(offline, online, retriever, output, arrows, gap: (7em, 4.4em))
 }
