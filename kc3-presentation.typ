@@ -343,7 +343,53 @@
 
 == Ranking Tools
 
-// TODO
+#ta.hlist(
+  palette: (palette.primary, palette.tertiary),
+  list(
+    [$I_1$: Book a flight to New York City],
+    [$I_2$: Rent a sedan in New York City],
+  ),
+)
+
+#pause
+#v(1em)
+
+
+#show table.header: set table.cell(align: center)
+
+#align(center, table(
+  align: center,
+  stroke: none,
+  columns: 6,
+  row-gutter: 0.4em,
+  column-gutter: 1.6em,
+  table.header([*Candidate Tool*], [*$I_1$*], [*$I_2$*], [*$I_1$ tuple*], [*$I_2$ tuple*], [*best tuple*]),
+  table.hline(),
+  align(left)[Book flight], [*0.90*], [0.20], [(3, 0.90)], [(1, 0.20)], [(3, 0.90)],
+  align(left)[Travel assistant], [0.75], [0.70], [(2, 0.75)], [(2, 0.70)], [(2, 0.75)],
+  align(left)[Car rental], [0.30], [*0.85*], [(1, 0.30)], [(3, 0.85)], [(3, 0.85)],
+))
+
+#pause
+#v(1em)
+
+#align(center, text(
+  size: 1.4em,
+  fill: palette.error,
+  weight: 400,
+)[Top 2: #h(0.4em) Book flight #h(0.2em) #sym.dot #h(0.2em) Car rental])
+
+#speaker-notes[
+  - rank tools separately for each intent
+
+  - ranking uses (reversed rank, similarity) tuple
+
+  - highest reversed rank wins, similarity tie-breaks
+
+  - tool keeps its highest score across intents
+
+  - lead into: but does it work?
+]
 
 
 == Evidence
@@ -365,12 +411,21 @@
 )
 
 #speaker-notes[
+  - Re-Invoke improves nDCG@5 on all 5 splits, gains vary
+
   - I1/I2/I3: ToolBench
 
   - E-S/E-M: ToolE
 
   - both benchmarks test tool usage
 ]
+
+
+#focus-slide[
+  #text(weight: 500)[Re-Invoke improves nDCG\@5 on all five splits]
+]
+
+
 
 #slide(
   align: top + left,
