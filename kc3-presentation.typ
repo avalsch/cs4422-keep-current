@@ -419,7 +419,9 @@
 
   - E-S/E-M: ToolE
 
-  - both benchmarks test tool usage
+  - both benchmarks test tool retrieval only
+
+  - on full-pipeline, ReInvoke: 56.07%, ToolLLM: 52.63%, 52.13% without retriever
 ]
 
 
@@ -572,6 +574,14 @@
   )
 
   #speaker-notes[
-    Question Notes Go Here
+    - zero-shot: no trained retriever, uses pretrained LLMs + embeddings
+
+    - intent extractor: returns natural-language tool intents; splits needs and removes irrelevant context
+
+    - why synthetic queries: add user-like phrasing to tool docs while retaining original doc
+
+    - why 10 queries per tool: paper's selected setup, ablation generally improved from 1-5-10
+
+    - models used: text-bison for query/intent extraction, Vertex AI text embeddings for dense retrieval. also tested others
   ]
 ]
