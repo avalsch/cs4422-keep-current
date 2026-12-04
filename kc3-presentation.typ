@@ -61,14 +61,15 @@
       institution: [CS 4422 Information Retrieval],
     ),
     touying.config-colors(
-      neutral-lightest: palette.surface,
-      neutral-darkest: palette.on-surface,
-
       primary: palette.primary,
       primary-light: palette.primary-container,
 
       secondary: palette.secondary,
       secondary-light: palette.secondary-container,
+
+      neutral-lightest: palette.surface,
+      neutral-dark: palette.on-surface-var,
+      neutral-darkest: palette.on-surface,
     ),
     touying.config-methods(
       init: (self: none, body) => {
@@ -296,4 +297,3 @@
     Question Notes Go Here
   ]
 ]
-
