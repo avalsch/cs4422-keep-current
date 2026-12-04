@@ -206,3 +206,33 @@
   },
 )
 
+
+#focus-slide[
+  #text(size: 2.8em, weight: 400)[Questions?]
+
+  #v(-1.2em)
+
+  #import "@preview/zebra:0.1.0": qrcode
+
+  #let item(url, content) = {
+    qrcode(width: 5em, fill: pallete.on-secondary, url)
+    v(-0.6em)
+    link(url, text(size: 0.8em, content))
+  }
+
+  #grid(
+    align: top + center,
+    columns: (8em, 8em),
+    item(
+      "https://doi.org/10.48550/arXiv.2408.01875",
+    )[Re-Invoke \ arXiv],
+    item(
+      "https://github.com/avalsch/cs4422-keep-current",
+    )[Paper/Slides \ GitHub],
+  )
+
+  #speaker-notes[
+    Question Notes Go Here
+  ]
+]
+
