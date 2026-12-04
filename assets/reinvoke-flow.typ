@@ -1,4 +1,4 @@
-#let reinvoke-flow(pallete) = {
+#let reinvoke-flow(palette) = {
   import "@preview/typart:0.3.0" as ta
 
   let show-node(c1, c2) = (..args, it) => ta.node(
@@ -10,21 +10,21 @@
 
   import ta: *
 
-  typart-theme(line: pallete.on-surface-var)
+  typart-theme(line: palette.on-surface-var)
 
   let title(..args) = {
     smallcaps(args.at(0))
 
     if args.len() > 1 {
       h(0.4em)
-      text(fill: pallete.on-surface-var, sym.dot)
+      text(fill: palette.on-surface-var, sym.dot)
       h(0.4em)
-      text(fill: pallete.on-surface, args.at(1))
+      text(fill: palette.on-surface, args.at(1))
     }
   }
 
   let offline = {
-    let node = show-node(pallete.tertiary-container, pallete.on-tertiary-container)
+    let node = show-node(palette.tertiary-container, palette.on-tertiary-container)
 
     group(
       title[Offline][document indexing],
@@ -32,12 +32,12 @@
       node("qug", (1.5, 0))[Query Generator],
       node("idx", (3, 0))[Tool Index],
       edge("doc", "qug", "idx"),
-      stroke: (paint: pallete.tertiary, dash: "dashed"),
+      stroke: (paint: palette.tertiary, dash: "dashed"),
     )
   }
 
   let online = {
-    let node = show-node(pallete.secondary-container, pallete.on-secondary-container)
+    let node = show-node(palette.secondary-container, palette.on-secondary-container)
 
     group(
       title[Online][query intent extraction],
@@ -47,12 +47,12 @@
       edge("req", "imq", "int"),
       // edge("imq", "int", via: ((1.8, 2.85),)),
       // edge("imq", "int", via: ((1.8, 3.15),)),
-      stroke: (paint: pallete.secondary, dash: "dashed"),
+      stroke: (paint: palette.secondary, dash: "dashed"),
     )
   }
 
   let retriever = {
-    let node = show-node(pallete.primary-container, pallete.on-primary-container)
+    let node = show-node(palette.primary-container, palette.on-primary-container)
 
     group(
       title[Retriever][rank tools],
@@ -68,12 +68,12 @@
       ],
       edge("tid", "ret"),
       edge("tiq", "ret"),
-      stroke: (paint: pallete.primary, dash: "dashed"),
+      stroke: (paint: palette.primary, dash: "dashed"),
     )
   }
 
   let output = {
-    let node = show-node(pallete.error-container, pallete.on-error-container)
+    let node = show-node(palette.error-container, palette.on-error-container)
 
     group(
       title[Output],
@@ -83,7 +83,7 @@
         inset: 1.4em,
         text(size: 1.2em)[Top-$k$ tools],
       ),
-      stroke: (paint: pallete.error, dash: "dashed"),
+      stroke: (paint: palette.error, dash: "dashed"),
     )
   }
 

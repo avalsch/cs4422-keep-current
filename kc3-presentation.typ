@@ -10,7 +10,7 @@
 #let title = [Finding the Right Tool]
 #let subtitle = [Re-Invoke and Zero-Shot Retrieval for Large LLM Tool Catalogs]
 
-#let pallete = (
+#let palette = (
   primary: rgb("#006973"),
   primary-container: rgb("#9ef0fc"),
   on-primary: white,
@@ -61,14 +61,14 @@
       institution: [CS 4422 Information Retrieval],
     ),
     touying.config-colors(
-      neutral-lightest: pallete.surface,
-      neutral-darkest: pallete.on-surface,
+      neutral-lightest: palette.surface,
+      neutral-darkest: palette.on-surface,
 
-      primary: pallete.primary,
-      primary-light: pallete.primary-container,
+      primary: palette.primary,
+      primary-light: palette.primary-container,
 
-      secondary: pallete.secondary,
-      secondary-light: pallete.secondary-container,
+      secondary: palette.secondary,
+      secondary-light: palette.secondary-container,
     ),
     touying.config-methods(
       init: (self: none, body) => {
@@ -87,7 +87,7 @@
   body
 }
 
-#let center-smallcaps(fill: pallete.primary, ..args) = align(
+#let center-smallcaps(fill: palette.primary, ..args) = align(
   center,
   smallcaps(strong(text(
     size: 1.1em,
@@ -101,7 +101,7 @@
   Adrian Valcarcel-Schott \ #{
     octique-inline("mark-github", width: 0.8em, baseline: 15%)
     h(0.1em)
-    text(fill: pallete.on-surface-var, baseline: 0.1em)[/]
+    text(fill: palette.on-surface-var, baseline: 0.1em)[/]
     h(0.1em)
     link("https://github.com/avalsch")[avalsch]
   }
@@ -122,42 +122,42 @@
   )
 
   #place(top + left, dx: 3em, dy: 4.5em, box(
-    fill: pallete.secondary-container,
-    stroke: 1pt + pallete.secondary,
+    fill: palette.secondary-container,
+    stroke: 1pt + palette.secondary,
     inset: 1em,
     radius: 1em,
   )[
     #center-smallcaps[User Request]
 
     #quote[
-      I'm planning a #highlight(fill: pallete.error-container)[trip to France]. \
-      I want to #highlight(fill: pallete.primary-container)[improve my French].
+      I'm planning a #highlight(fill: palette.error-container)[trip to France]. \
+      I want to #highlight(fill: palette.primary-container)[improve my French].
     ]
   ])
 
   #uncover("2-", place(center + horizon, simple-arrow(
-    stroke: 0.2em + pallete.on-surface-var,
+    stroke: 0.2em + palette.on-surface-var,
     start: (2.5em, -2em),
     end: (6em, -2em),
   )))
 
   #uncover("2-", place(top + right, dx: -4em, dy: 4.5em, align(top + left, box(
-    fill: pallete.tertiary-container,
-    stroke: 1pt + pallete.tertiary,
+    fill: palette.tertiary-container,
+    stroke: 1pt + palette.tertiary,
     inset: 1em,
     radius: 1em,
   )[
-    #center-smallcaps(fill: pallete.tertiary)[Baseline Retriever]
+    #center-smallcaps(fill: palette.tertiary)[Baseline Retriever]
 
-    Returns: \  #strong(delta: 500, text(fill: pallete.error, sym.crossmark))
-    #highlight(fill: pallete.error-container)[`travel_assistant`]
+    Returns: \  #strong(delta: 500, text(fill: palette.error, sym.crossmark))
+    #highlight(fill: palette.error-container)[`travel_assistant`]
 
     #{ pause * 3 }
 
     #v(0.4em)
 
-    Misses: \ #strong(delta: 500, text(fill: pallete.primary, sym.checkmark))
-    #highlight(fill: pallete.primary-container)[`language_learning`]
+    Misses: \ #strong(delta: 500, text(fill: palette.primary, sym.checkmark))
+    #highlight(fill: palette.primary-container)[`language_learning`]
 
   ])))
 
@@ -213,14 +213,14 @@
   align: center,
   columns: 2,
   card(
-    fill: pallete.primary-container,
-    title-fill: pallete.on-primary,
-    title-bg-fill: pallete.primary,
+    fill: palette.primary-container,
+    title-fill: palette.on-primary,
+    title-bg-fill: palette.primary,
   )[Intent 1][Book a flight to New York City],
   card(
-    fill: pallete.tertiary-container,
-    title-fill: pallete.on-tertiary,
-    title-bg-fill: pallete.tertiary,
+    fill: palette.tertiary-container,
+    title-fill: palette.on-tertiary,
+    title-bg-fill: palette.tertiary,
   )[Intent 2][Rent a sedan in New York City],
 )
 
@@ -233,7 +233,7 @@
 
 #import "assets/reinvoke-flow.typ": reinvoke-flow
 
-#align(center + horizon, reinvoke-flow(pallete))
+#align(center + horizon, reinvoke-flow(palette))
 
 #v(0.4em)
 
@@ -245,7 +245,7 @@
   {
     import "assets/reinvoke-plot.typ": diagram
     diagram(
-      cycle: (pallete.primary, pallete.tertiary),
+      cycle: (palette.primary, palette.tertiary),
       width: 100%,
       height: 85%,
     )
@@ -276,7 +276,7 @@
   #import "@preview/zebra:0.1.0": qrcode
 
   #let item(url, content) = {
-    qrcode(width: 5em, fill: pallete.on-secondary, url)
+    qrcode(width: 5em, fill: palette.on-secondary, url)
     v(-0.6em)
     link(url, text(size: 0.8em, content))
   }
