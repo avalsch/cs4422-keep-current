@@ -150,7 +150,7 @@
     #center-smallcaps(fill: pallete.tertiary)[Baseline Retriever]
 
     Returns: \  #strong(delta: 500, text(fill: pallete.error, sym.crossmark))
-    #highlight(fill: pallete.error-container)[`travel_assistent`]
+    #highlight(fill: pallete.error-container)[`travel_assistant`]
 
     #{ pause * 3 }
 
