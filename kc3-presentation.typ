@@ -334,6 +334,17 @@
 
 #v(0.4em)
 
+#speaker-notes[
+  walk through diagram
+
+  lead into how rankings works
+]
+
+
+== Ranking Tools
+
+// TODO
+
 
 == Evidence
 
@@ -353,6 +364,13 @@
   ],
 )
 
+#speaker-notes[
+  - I1/I2/I3: ToolBench
+
+  - E-S/E-M: ToolE
+
+  - both benchmarks test tool usage
+]
 
 #slide(
   align: top + left,
