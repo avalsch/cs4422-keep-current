@@ -154,7 +154,6 @@
 
     #{ pause * 3 }
 
-
     #v(0.4em)
 
     Misses: \ #strong(delta: 500, text(fill: pallete.primary, sym.checkmark))
