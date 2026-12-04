@@ -165,6 +165,14 @@
   #pause
 
   The retriever incorrectly matches the travel context, not the request to learn.
+
+  #speaker-notes[
+    - talking to agent
+    - explain LLM tools, large corpus
+    - explain LLM context limit briefly
+    - RAG for tools
+    - intents vs context
+  ]
 ])
 
 
@@ -185,7 +193,7 @@
   title-fill: color,
   title-bg-fill: color,
   title,
-  content
+  content,
 ) = {
   box(
     width: 80%,
@@ -230,6 +238,77 @@
 
 #align(center)[Separate the needs before matching them to tools.]
 
+== User Phrasing $!=$ Documentation
+
+#import "@preview/typart:0.3.0" as ta
+
+#align(
+  center,
+  text(size: 1.4em)[User requests often don't align with a tool's documentation.],
+)
+
+#pause
+#v(0.4em)
+
+#ta.opposing(
+  text-size: 0.8em,
+  width: 100%,
+  item-height: 6em,
+  palette: (palette.primary, palette.tertiary),
+  shadow: false,
+  list(
+    box[
+      #smallcaps[Tool Document]
+
+      #set align(left)
+      #set text(size: 0.8em, weight: 400)
+
+      #text(weight: 500, `search_flights`):
+
+      Find all flights between origin and destination.
+
+    ],
+    box(inset: (x: 0.6em))[
+      #smallcaps[User Query]
+
+      #set align(left)
+      #set text(size: 0.8em, weight: 400)
+      #set par(justify: true)
+
+      _"I want to fly from NYC to San Francisco tomorrow between 8 and 10 AM."_
+
+      #v(0.8em)
+    ],
+  ),
+)
+
+#pause
+#v(0.4em)
+
+#align(center, text(size: 1.4em)[_What can we do?_])
+
+#focus-slide(text(size: 1.2em, weight: 500)[Generate User Queries])
+
+#align(center, text(size: 1.2em, ta.flow(
+  palette: (palette.primary, palette.tertiary, palette.error),
+  accent: palette.on-surface-var,
+  width: 100%,
+  item-width: 8em,
+)[
+  - Tool Document
+  - Generate User Queries
+  - Append Query To Document
+  - Combine Each Document Copy
+]))
+
+#pause
+#v(2em)
+
+#align(center)[_For dense retrieval, embed each copy, then average the embeddings._]
+
+#speaker-notes[
+  - add user-like phrasing, keep original documentation
+]
 
 == Two Inputs, One Ranked Tool List
 
