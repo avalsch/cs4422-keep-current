@@ -167,6 +167,68 @@
 ])
 
 
+== One Request, Multiple Tool Intents
+
+#align(center, emph[
+  #set text(size: 1.1em)
+
+  "I want to book a flight to New York City and rent a sedan in New York City."
+])
+
+#pause
+
+#v(2em)
+
+#let card(
+  fill: color,
+  title-fill: color,
+  title-bg-fill: color,
+  title,
+  content
+) = {
+  box(
+    width: 80%,
+    radius: (top: 1em, bottom: 0.4em),
+    fill: fill,
+    {
+      box(
+        width: 100%,
+        inset: 1em,
+        radius: (top: 1em),
+        fill: title-bg-fill,
+        text(
+          size: 1.1em,
+          weight: 400,
+          fill: title-fill,
+          title,
+        ),
+      )
+
+      align(left, box(inset: (top: 0em, rest: 1em), content))
+    },
+  )
+}
+
+#grid(
+  align: center,
+  columns: 2,
+  card(
+    fill: pallete.primary-container,
+    title-fill: pallete.on-primary,
+    title-bg-fill: pallete.primary,
+  )[Intent 1][Book a flight to New York City],
+  card(
+    fill: pallete.tertiary-container,
+    title-fill: pallete.on-tertiary,
+    title-bg-fill: pallete.tertiary,
+  )[Intent 2][Rent a sedan in New York City],
+)
+
+#pause
+#v(2em)
+
+#align(center)[Separate the needs before matching them to tools.]
+
 == Two Inputs, One Ranked Tool List
 
 #import "assets/reinvoke-flow.typ": reinvoke-flow
