@@ -290,7 +290,7 @@
 #focus-slide(text(size: 1.2em, weight: 500)[Generate User Queries])
 
 #align(center, text(size: 1.2em, ta.flow(
-  palette: (palette.primary, palette.tertiary, palette.error),
+  palette: (palette.primary, palette.tertiary, palette.error, palette.secondary),
   accent: palette.on-surface-var,
   width: 100%,
   item-width: 8em,
