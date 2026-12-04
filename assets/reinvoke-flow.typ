@@ -1,14 +1,13 @@
-#let reinvoke-flow(palette) = {
-  import "@preview/typart:0.3.0" as ta
+#import "@preview/typart:0.3.0": *
 
-  let show-node(c1, c2) = (..args, it) => ta.node(
+
+#let reinvoke-flow(palette) = {
+  let show-node(c1, c2) = (..args, it) => node(
     fill: c1,
     stroke: 2pt + c2,
     ..args,
     strong(delta: 200, text(fill: c2, it)),
   )
-
-  import ta: *
 
   typart-theme(line: palette.on-surface-var)
 
