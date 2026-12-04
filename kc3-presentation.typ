@@ -168,9 +168,13 @@
 
   #speaker-notes[
     - talking to agent
+
     - explain LLM tools, large corpus
+
     - explain LLM context limit briefly
+
     - RAG for tools
+
     - intents vs context
   ]
 ])
@@ -237,6 +241,12 @@
 #v(2em)
 
 #align(center)[Separate the needs before matching them to tools.]
+
+#speaker-notes[
+  - extract intents from query
+
+  - also filters irrelevant context
+]
 
 == User Phrasing $!=$ Documentation
 
@@ -307,7 +317,13 @@
 #align(center)[_For dense retrieval, embed each copy, then average the embeddings._]
 
 #speaker-notes[
+  - user queries generated via LLM
+
   - add user-like phrasing, keep original documentation
+
+  - create multiple copies of each document, appending query at end
+
+  - combine copies into single document (averaged) for retrieval, used to represent the tool
 ]
 
 == Two Inputs, One Ranked Tool List
