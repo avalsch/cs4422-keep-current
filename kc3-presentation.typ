@@ -196,11 +196,14 @@
   fill: color,
   title-fill: color,
   title-bg-fill: color,
+  width: 80%,
+  height: auto,
   title,
   content,
 ) = {
   box(
-    width: 80%,
+    width: width,
+    height: height,
     radius: (top: 1em, bottom: 0.4em),
     fill: fill,
     {
@@ -222,9 +225,8 @@
   )
 }
 
-#grid(
+#side-by-side(
   align: center,
-  columns: 2,
   card(
     fill: palette.primary-container,
     title-fill: palette.on-primary,
@@ -465,6 +467,71 @@
 ]
 
 #v(1em)
+
+
+== When To Reach For It
+
+#side-by-side(
+  align: top + center,
+  card(
+    width: 100%,
+    height: 76%,
+    fill: palette.tertiary-container,
+    title-fill: palette.on-tertiary,
+    title-bg-fill: palette.tertiary,
+  )[Re-Invoke fits when...][
+    - The catalog is large/unmanageable
+
+    - Compound requests with multiple tool needs or extraneous context
+
+    - No labeled retrieval examples
+
+    - Clear/complete tool documentation
+
+    - LLM call/indexing cost acceptable
+  ],
+  {
+    card(
+      width: 100%,
+      fill: palette.error-container,
+      title-fill: palette.on-error,
+      title-bg-fill: palette.error,
+    )[Prefer another option if...][
+      - The catalog is small/manageable
+
+      - Clear, user-like documentation
+
+      - Requests are simple, single-intent
+
+      - Low latency or cost are high priority
+    ]
+
+    pause
+    v(0.4em)
+
+    align(left, block(inset: (x: 1.2em))[
+      Labeled retrieval data: *ToolLLM*
+
+      Hierarchical exploration: *AnyTool*
+    ])
+  },
+)
+
+#speaker-notes[
+  - Re-Invoke fits large catalogs, requests have many tool intents or distracting context, no query-tool examples
+
+  - assumes tool docs useful enough to generate good queries
+
+  - tradeoff: extra work - query generation + indexing offline, LLM call for intent extraction @ request time
+
+  - if catalog manageable, descriptions clear, or most requests one tool, Re-Invoke overkill
+
+  - labeled examples available: ToolLLM (trained retriever)
+
+  - hierarchical exploration/retries: AnyTool (but more calls)
+
+  - challenge = producing correct API calls: Gorilla
+]
 
 
 #slide(
