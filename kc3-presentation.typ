@@ -152,14 +152,14 @@
     Returns: \  #strong(delta: 500, text(fill: pallete.error, sym.crossmark))
     #highlight(fill: pallete.error-container)[`travel_assistent`]
 
-    #{pause * 3}
-    
-    
-      #v(0.4em)
+    #{ pause * 3 }
 
-      Misses: \ #strong(delta: 500, text(fill: pallete.primary, sym.checkmark))
-      #highlight(fill: pallete.primary-container)[`language_learning`]
-    
+
+    #v(0.4em)
+
+    Misses: \ #strong(delta: 500, text(fill: pallete.primary, sym.checkmark))
+    #highlight(fill: pallete.primary-container)[`language_learning`]
+
   ])))
 
   #pause
@@ -175,3 +175,34 @@
 #align(center + horizon, reinvoke-flow(pallete))
 
 #v(0.4em)
+
+== Evidence
+
+#show figure.caption: set text(size: 0.53em)
+
+#figure(
+  {
+    import "assets/reinvoke-plot.typ": diagram
+    diagram(
+      cycle: (pallete.primary, pallete.tertiary),
+      width: 100%,
+      height: 85%,
+    )
+  },
+  caption: [
+    nDCG\@5 on ToolBench I1–I3 and ToolE single- and multi-tool retrieval. The dense baseline uses Vertex AI text embeddings; Re-Invoke uses the same embedding retriever with text-bison for query generation and intent extraction. E-S and E-M denote ToolE single-tool and multi-tool. Values are from Table 1 of @chen-2024-reinvoke.
+  ],
+)
+
+#slide(
+  align: top + left,
+  title: [References],
+  {
+    v(0.6em)
+    text(
+      size: 0.76em,
+      bibliography("refs.yml", style: "ieee", full: true, title: none),
+    )
+  },
+)
+
