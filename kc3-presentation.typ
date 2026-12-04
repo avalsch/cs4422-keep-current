@@ -426,7 +426,6 @@
 ]
 
 
-
 #slide(
   align: top + left,
   title: [References],
