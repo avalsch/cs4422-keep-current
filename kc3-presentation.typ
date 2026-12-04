@@ -426,6 +426,47 @@
 ]
 
 
+== Costs & Limits
+
+#side-by-side(align: top)[
+  #align(
+    center,
+    text(
+      size: 1.4em,
+      fill: palette.error,
+      weight: 500,
+    )[Added processing: #h(2em)],
+  )
+
+  #set terms(spacing: 2em)
+
+  #v(1em)
+
+  / Offline: generate 10 queries per tool
+
+  / Online: LLM call to extract intents
+
+  / Not reported: per-query latency/cost
+][
+  #align(
+    center,
+    text(size: 1.4em, fill: palette.error, weight: 500)[Failure modes: #h(2em)],
+  )
+
+  #set par(spacing: 2em)
+
+  #v(0.6em)
+
+  Similar tools can be confused
+
+  Incomplete API docs #sym.arrow.r.double weaker query gen
+
+  Tool discovery #sym.arrow.r.double.not successful task
+]
+
+#v(1em)
+
+
 #slide(
   align: top + left,
   title: [References],
