@@ -28,9 +28,10 @@
     group(
       title[Offline][document indexing],
       node("doc", (0, 0))[Tool Documents],
-      node("qug", (1.5, 0))[Query Generator],
+      node("qug", (1, 0))[Query Generator],
+      node("qud", (2, 0))[Doc + Query],
       node("idx", (3, 0))[Tool Index],
-      edge("doc", "qug", "idx"),
+      edge("doc", "qug", "qud", "idx"),
       stroke: (paint: palette.tertiary, dash: "dashed"),
     )
   }
@@ -92,5 +93,5 @@
     edge("ret", "tools"),
   )
 
-  flowchart(offline, online, retriever, output, arrows, gap: (7em, 4.4em))
+  flowchart(offline, online, retriever, output, arrows, gap: (0em, 4.4em))
 }
